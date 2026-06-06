@@ -1362,6 +1362,7 @@ async function executeBashNode(
     const { stdout, stderr } = await execFileAsync('bash', ['-c', finalScript], {
       cwd,
       timeout,
+      env: { ...process.env, ...(node.env ?? {}) },
     });
 
     // Trim trailing newline from stdout (common shell behavior)

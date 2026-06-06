@@ -179,6 +179,7 @@ export type PromptNode = z.infer<typeof promptNodeSchema> & {
 export const bashNodeSchema = dagNodeBaseSchema.extend({
   bash: z.string(),
   timeout: z.number().optional(),
+  env: z.record(z.string()).optional(),
 });
 
 /** DAG node that runs a shell script without AI */
